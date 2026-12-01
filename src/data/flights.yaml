@@ -219,3 +219,4 @@
 - { date: 2026-11-26, airline: Thai Airways, flight: TG 414, from: SIN, to: BKK, duration: 2h 20m }
 - { date: 2026-11-29, airline: Malaysia Airlines, flight: MH 789, from: BKK, to: KUL, duration: 2h 20m }
 - { date: 2026-11-29, airline: Malaysia Airlines, flight: MH 160, from: KUL, to: DOH, duration: 7h 55m }
+- { date: 2026-11-30, airline: Qatar Airways, flight: QR 703, from: DOH, to: JFK, duration: 14h 25m }
