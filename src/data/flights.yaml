@@ -15,6 +15,12 @@
 
 
 # 2026
+- { date: 2026-12-06, airline: United Airlines, flight: UA 3556, from: ROC, to: EWR, aircraft: Embraer 175, cabin: Economy, seat: 11A, duration: 1h 6m }
+- { date: 2026-11-30, airline: Qatar Airways, flight: QR 703, from: DOH, to: JFK, aircraft: Boeing 777-300ER, cabin: Business, seat: 10A, duration: 14h 57m }
+- { date: 2026-11-29, airline: Malaysia Airlines, flight: MH 160, from: KUL, to: DOH, aircraft: Airbus A350-900, cabin: Business, duration: 8h 1m }
+- { date: 2026-11-29, airline: Malaysia Airlines, flight: MH 789, from: BKK, to: KUL, aircraft: Boeing 737-800, cabin: Business, seat: 1F, duration: 2h 9m }
+- { date: 2026-11-26, airline: Thai Airways, flight: TG 414, from: SIN, to: BKK, aircraft: Airbus A321neo, cabin: Economy, seat: 32K, duration: 2h 18m }
+- { date: 2026-11-26, airline: Singapore Airlines, flight: SQ 827, from: PVG, to: SIN, aircraft: Airbus A350-900, cabin: Business, seat: 11F, duration: 5h 34m }
 - { date: 2026-11-22, airline: Cathay Pacific, flight: CX 364, from: HKG, to: PVG, aircraft: Airbus A330-300, cabin: Economy, seat: 44K, duration: 2h 52m }
 - { date: 2026-11-22, airline: Cathay Pacific, flight: CX 906, from: MNL, to: HKG, aircraft: Airbus A321neo, cabin: Economy, seat: 24K, duration: 2h 24m }
 - { date: 2026-11-21, airline: Philippine Airlines, flight: PR 119, from: YYZ, to: MNL, aircraft: Airbus A350-1000, cabin: Business, seat: 4K, duration: 16h 2m }
@@ -215,8 +221,3 @@
 - { date: 2010-03-07, airline: Juneyao Air, flight: HO 1209, from: PVG, to: SYX, aircraft: Airbus A320, cabin: Economy, duration: 3h 10m }
 
 # Added automatically after landing
-- { date: 2026-11-26, airline: Singapore Airlines, flight: SQ 827, from: PVG, to: SIN, duration: 5h 50m }
-- { date: 2026-11-26, airline: Thai Airways, flight: TG 414, from: SIN, to: BKK, duration: 2h 20m }
-- { date: 2026-11-29, airline: Malaysia Airlines, flight: MH 789, from: BKK, to: KUL, duration: 2h 20m }
-- { date: 2026-11-29, airline: Malaysia Airlines, flight: MH 160, from: KUL, to: DOH, duration: 7h 55m }
-- { date: 2026-11-30, airline: Qatar Airways, flight: QR 703, from: DOH, to: JFK, duration: 14h 25m }

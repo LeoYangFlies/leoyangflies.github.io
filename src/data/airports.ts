@@ -14,6 +14,7 @@ export interface Airport {
 export const AIRPORTS: Record<string, Airport> = {
   // China mainland
   PVG: { name: 'Pudong', city: 'Shanghai', country: 'China', lat: 31.1434, lon: 121.8052 },
+  ROC: { name: 'Frederick Douglass Greater Rochester', city: 'Rochester', country: 'USA', lat: 43.1189, lon: -77.6724 },
   SHA: { name: 'Hongqiao', city: 'Shanghai', country: 'China', lat: 31.1979, lon: 121.3363 },
   PEK: { name: 'Capital', city: 'Beijing', country: 'China', lat: 40.0801, lon: 116.5846 },
   PKX: { name: 'Daxing', city: 'Beijing', country: 'China', lat: 39.5098, lon: 116.4105 },
