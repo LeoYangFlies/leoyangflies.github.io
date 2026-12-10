@@ -4,6 +4,7 @@
 // - "card" (home page and the Guides page): a big cover, the tag and the title.
 import Cover from './Cover.astro';
 import { readingMinutes, tipUrl, topicLabel, type Tip } from '../lib/tips';
+import { formatDate } from '../lib/reviews';
 
 interface Props {
   tip: Tip;
@@ -31,12 +32,10 @@ const card = variant === 'card';
       </a>
     )
   }
-  <p class="meta">
-    <span class="tag">{topicLabel(tip.data.topic)}</span>
-    <span>{readingMinutes(tip)} min read</span>
-  </p>
+  <p class="kicker">{topicLabel(tip.data.topic)}</p>
   <Heading class="title"><a href={tipUrl(tip)}>{tip.data.title}</a></Heading>
   {!card && <p class="desc">{tip.data.description}</p>}
+  <p class="meta">{formatDate(tip.data.published)} · {readingMinutes(tip)} min read</p>
 </article>
 
 <style>
@@ -46,34 +45,8 @@ const card = variant === 'card';
   }
 
   .meta {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
     font-size: var(--step--1);
     color: var(--muted);
-  }
-
-  /* A small luggage tag: a label with a punched hole at one end. */
-  .tag {
-    position: relative;
-    padding: 0.12rem 0.6rem 0.12rem 1.35rem;
-    border: 1.5px solid var(--blue);
-    border-radius: 3px 999px 999px 3px;
-    color: var(--blue);
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  .tag::before {
-    content: '';
-    position: absolute;
-    left: 0.45rem;
-    top: 50%;
-    width: 0.4rem;
-    height: 0.4rem;
-    margin-top: -0.2rem;
-    border: 1.5px solid var(--blue);
-    border-radius: 50%;
   }
 
   .title {
