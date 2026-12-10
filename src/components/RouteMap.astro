@@ -238,7 +238,7 @@ const mapData = interactive
   <div class="stage">
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      role="img"
+      role={interactive ? 'group' : 'img'}
       aria-label={`Globe of routes flown, ${summary}`}
       tabindex={interactive ? 0 : undefined}
     >
@@ -1327,8 +1327,8 @@ const mapData = interactive
   }
 
   .info-table :global(.cabin-pe) {
-    border-color: var(--blue);
-    color: var(--blue);
+    border-color: var(--ink);
+    color: var(--ink);
   }
 
   .info-close {

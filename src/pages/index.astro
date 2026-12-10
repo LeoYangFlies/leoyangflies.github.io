@@ -103,10 +103,12 @@ const tips = (await getTips()).slice(0, 3);
             <a class="logbook-map" href="/logbook/" tabindex="-1" aria-hidden="true">
               <RouteMap legs={routeLegs()} airports={stats.airports} labels={false} arrows={false} />
             </a>
-            <p class="logbook-totals">
-              {fmt(stats.count)} {stats.count === 1 ? 'flight' : 'flights'}, {fmt(stats.km)} km, and{' '}
-              {stats.airports.length} airports so far.
-            </p>
+            <dl class="logbook-stats">
+              <div><dt>Flights</dt><dd>{fmt(stats.count)}</dd></div>
+              <div><dt>Kilometers</dt><dd>{fmt(stats.km)}</dd></div>
+              <div><dt>Airports</dt><dd>{fmt(stats.airports.length)}</dd></div>
+              <div><dt>Countries and regions</dt><dd>{fmt(stats.countries.length)}</dd></div>
+            </dl>
           </div>
         </section>
       )
@@ -121,7 +123,7 @@ const tips = (await getTips()).slice(0, 3);
     position: relative;
     display: grid;
     gap: 0;
-    margin-top: 2.2rem;
+    margin-top: 2rem;
   }
 
   .feature-cover {
@@ -200,7 +202,7 @@ const tips = (await getTips()).slice(0, 3);
   }
 
   .section-head h2 {
-    font-size: var(--step-2);
+    font-size: var(--step-3);
   }
 
   .section-head a {
@@ -239,15 +241,37 @@ const tips = (await getTips()).slice(0, 3);
   .logbook-map {
     display: block;
     max-width: 30rem;
-
-
   }
 
-  .logbook-totals {
+  /* Headline numbers beside the globe, in a 2 × 2 grid. */
+  .logbook-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
+    margin: 0;
+    max-width: 28rem;
+  }
+
+  .logbook-stats div {
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .logbook-stats dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .logbook-stats dd {
+    margin: 0.3rem 0 0;
     font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: 1.35;
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.1;
     color: var(--ink);
-    max-width: 22ch;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 </style>
