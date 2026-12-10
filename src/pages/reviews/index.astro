@@ -67,8 +67,13 @@ const used = (Object.keys(CATEGORIES) as Category[]).filter((c) => reviews.some(
   });
 
   // Links like /reviews/#flight open with that filter already chosen.
-  const fromHash = location.hash.slice(1);
-  if (fromHash && [...buttons].some((b) => b.dataset.filter === fromHash)) show(fromHash, false);
+  const fromHash = () => {
+    const h = location.hash.slice(1);
+    return h && [...buttons].some((b) => b.dataset.filter === h) ? h : 'all';
+  };
+  if (fromHash() !== 'all') show(fromHash(), false);
+  // The menu in the header links here with a section in the address; follow it without reloading.
+  window.addEventListener('hashchange', () => show(fromHash()));
 </script>
 
 <style>

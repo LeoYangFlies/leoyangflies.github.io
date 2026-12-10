@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR, SOCIAL, TIPS_TITLE } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR, SOCIAL, TIPS_TITLE, CATEGORIES, TIP_TOPICS } from '../consts';
+import { getReviews } from '../lib/reviews';
+import { getTips } from '../lib/tips';
 
 interface Props {
   title?: string;
@@ -15,9 +17,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
 
-const nav = [
-  { href: '/reviews/', label: 'Reviews' },
-  { href: '/guides/', label: TIPS_TITLE },
+// Reviews and Guides open a menu of their sections; only sections with at least one post are listed.
+const reviewKinds = new Set((await getReviews()).map((r) => r.data.category));
+const guideTopics = new Set((await getTips()).map((t) => t.data.topic));
+type NavItem = { href: string; label: string; menu?: { href: string; label: string }[] };
+const nav: NavItem[] = [
+  {
+    href: '/reviews/',
+    label: 'Reviews',
+    menu: [
+      { href: '/reviews/', label: 'All reviews' },
+      ...Object.entries(CATEGORIES)
+        .filter(([key]) => reviewKinds.has(key as keyof typeof CATEGORIES))
+        .map(([key, label]) => ({ href: `/reviews/#${key}`, label })),
+    ],
+  },
+  {
+    href: '/guides/',
+    label: TIPS_TITLE,
+    menu: [
+      { href: '/guides/', label: `All ${TIPS_TITLE.toLowerCase()}` },
+      ...Object.entries(TIP_TOPICS)
+        .filter(([key]) => guideTopics.has(key as keyof typeof TIP_TOPICS))
+        .map(([key, label]) => ({ href: `/guides/#${key}`, label })),
+    ],
+  },
   { href: '/logbook/', label: 'Logbook' },
   { href: '/about/', label: 'About' },
 ];
@@ -58,13 +82,31 @@ const year = new Date().getFullYear();
       </a>
       <nav aria-label="Main">
         <ul>
-          {nav.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {nav.map((item) =>
+            item.menu ? (
+              <li class="has-menu">
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-label={`${item.label} sections`}>
+                  <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+                </button>
+                <ul class="submenu">
+                  {item.menu.map((m) => (
+                    <li>
+                      <a href={m.href}>{m.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )}
         </ul>
       </nav>
     </header>
@@ -87,6 +129,51 @@ const year = new Date().getFullYear();
         <p class="footer-copy">© {year} {AUTHOR} · Site designed and built by Claude</p>
       </div>
     </footer>
+    <script>
+      // Touch screens: the arrow opens and closes a menu; tapping elsewhere or pressing Escape closes it.
+      const menus = document.querySelectorAll<HTMLElement>('.has-menu');
+      const closeAll = (except?: HTMLElement) =>
+        menus.forEach((m) => {
+          if (m === except) return;
+          m.classList.remove('open');
+          m.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
+        });
+      menus.forEach((menu) => {
+        const toggle = menu.querySelector<HTMLButtonElement>('.menu-toggle')!;
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !menu.classList.contains('open');
+          closeAll(menu);
+          menu.classList.toggle('open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element).closest('.has-menu')) closeAll();
+      });
+      // Escape closes the menu and keeps it closed until focus or the pointer leaves it.
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = document.querySelector<HTMLElement>('.has-menu.open, .has-menu:focus-within');
+        closeAll();
+        if (!open) return;
+        open.classList.add('suppress');
+        open.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+      });
+      menus.forEach((menu) => {
+        menu.addEventListener('focusout', (e) => {
+          if (!menu.contains(e.relatedTarget as Node)) menu.classList.remove('suppress');
+        });
+        menu.addEventListener('mouseleave', () => menu.classList.remove('suppress'));
+      });
+      // Picking a section on the page you're already on: close the menu (the page's filter follows the address).
+      document.querySelectorAll<HTMLAnchorElement>('.submenu a').forEach((a) =>
+        a.addEventListener('click', () => {
+          closeAll();
+          a.blur();
+        }),
+      );
+    </script>
   </body>
 </html>
 
@@ -111,9 +198,9 @@ const year = new Date().getFullYear();
     color: var(--ink);
     text-decoration: none;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.6rem;
-    letter-spacing: -0.02em;
+    font-weight: 760;
+    font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.4rem);
+    letter-spacing: -0.03em;
     line-height: 1;
   }
 
@@ -147,9 +234,103 @@ const year = new Date().getFullYear();
     text-underline-offset: 0.55em;
   }
 
+  /* Drop-down menus: open on hover or keyboard focus, or by tapping the arrow on touch screens. */
+  .has-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .has-menu > a {
+    padding-right: 0.2rem;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.8rem;
+    margin-right: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .menu-toggle svg {
+    width: 0.6rem;
+    transition: transform 0.15s ease;
+  }
+
+  .has-menu.open .menu-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 30;
+    display: none !important;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.4rem 0;
+    list-style: none;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--red);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+  }
+
+  /* An invisible bridge so the menu stays open while the pointer moves down into it. */
+  .submenu::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.6rem;
+    height: 0.6rem;
+  }
+
+  @media (hover: hover) {
+    .has-menu:hover .submenu {
+      display: block !important;
+    }
+  }
+
+  .has-menu:focus-within .submenu,
+  .has-menu.open .submenu {
+    display: block !important;
+  }
+
+  .has-menu.suppress .submenu {
+    display: none !important;
+  }
+
+  .submenu a {
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+  }
+
+  .submenu a:hover {
+    color: var(--red);
+    background: var(--paper-deep);
+  }
+
   @media (max-width: 26rem) {
     nav a {
       padding-inline: 0.5rem;
+    }
+    .has-menu > a {
+      padding-right: 0.1rem;
+    }
+    .menu-toggle {
+      margin-right: 0.15rem;
     }
   }
 

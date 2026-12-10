@@ -6,7 +6,7 @@ import RouteMap from '../components/RouteMap.astro';
 import TipItem from '../components/TipItem.astro';
 import FlightNow from '../components/FlightNow.astro';
 import { getNow } from '../lib/now';
-import { AUTHOR, SITE_DESCRIPTION, TIPS_TITLE } from '../consts';
+import { AUTHOR, TIPS_TITLE } from '../consts';
 import { formatDate, getReviews, reviewKind, reviewUrl, whereShort } from '../lib/reviews';
 import { getStats, fmt, routeLegs } from '../lib/flights';
 import { getTips } from '../lib/tips';
@@ -25,7 +25,6 @@ const tips = (await getTips()).slice(0, 3);
 <Base>
   <div class="wrap">
     {now.flying && <FlightNow from={now.from} to={now.to} />}
-    <p class="intro">{SITE_DESCRIPTION}</p>
 
     {
       latest ? (
@@ -116,19 +115,13 @@ const tips = (await getTips()).slice(0, 3);
 </Base>
 
 <style>
-  .intro {
-    max-width: 38ch;
-    font-size: var(--step-1);
-    color: var(--muted);
-    margin: 1.5rem 0 2rem;
-    line-height: 1.45;
-  }
 
   /* Featured latest post: the cover beside its title */
   .feature {
     position: relative;
     display: grid;
     gap: 0;
+    margin-top: 2.2rem;
   }
 
   .feature-cover {
