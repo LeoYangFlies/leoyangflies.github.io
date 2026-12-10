@@ -1,6 +1,8 @@
 ---
 import Page from '../layouts/Page.astro';
+import { Image } from 'astro:assets';
 import { getStats, fmt } from '../lib/flights';
+import cockpit from '../assets/about/cockpit.jpg';
 
 const stats = getStats();
 ---
@@ -10,6 +12,17 @@ const stats = getStats();
     I’m Leo Yang, a high schooler from Shanghai who goes to school on Long Island. That makes me double-hubbed: home is
     split between New York and Shanghai, and a surprising amount of my life happens somewhere over the Pacific in between.
   </p>
+
+  <figure class="me">
+    <Image
+      src={cockpit}
+      alt="Leo in the captain’s seat of an airliner cockpit at the gate, one hand on the thrust levers"
+      widths={[600, 900, 1300]}
+      sizes="(min-width: 48rem) 42rem, 100vw"
+      loading="eager"
+    />
+    <figcaption>Trying out the captain’s seat at the gate.</figcaption>
+  </figure>
 
   <p>
     When you fly the same long route again and again, you start to notice everything: which seats are actually worth
@@ -41,3 +54,11 @@ const stats = getStats();
     )
   }
 </Page>
+
+<style>
+  .me img {
+    width: 100%;
+    max-height: none;
+    margin: 0;
+  }
+</style>
