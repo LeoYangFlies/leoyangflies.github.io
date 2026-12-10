@@ -1,4 +1,4 @@
-@import '@fontsource-variable/dm-sans/index.css';
+@import '@fontsource-variable/lora/index.css';
 @import '@fontsource-variable/public-sans/wght.css';
 @import '@fontsource-variable/public-sans/wght-italic.css';
 
@@ -16,7 +16,7 @@
   --link: #1d56a8;
   --focus: #c2272d;
 
-  --font-display: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Lora Variable', Georgia, 'Times New Roman', serif;
   --font-body: 'Public Sans Variable', system-ui, -apple-system, sans-serif;
 
   /* type scale (minor third) */
@@ -88,11 +88,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 620;
-  font-optical-sizing: auto;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  line-height: 1.14;
+  line-height: 1.16;
   margin: 0;
   text-wrap: balance;
 }

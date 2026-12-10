@@ -16,7 +16,7 @@
     "@astrojs/markdown-satteri": "^0.4.5",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/lora": "^5.3.1",
     "@fontsource-variable/public-sans": "^5.3.0",
     "astro": "^7.4.2",
     "d3-geo": "^3.1.1",
