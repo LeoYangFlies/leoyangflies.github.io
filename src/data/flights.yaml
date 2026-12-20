@@ -223,3 +223,4 @@
 # Added automatically after landing
 - { date: 2026-12-17, airline: Finnair, flight: AY 16, from: JFK, to: HEL, duration: 8h 10m }
 - { date: 2026-12-19, airline: Finnair, flight: AY 99, from: HEL, to: HKG, duration: 12h 15m }
+- { date: 2026-12-20, airline: Cathay Pacific, flight: CX 360, from: HKG, to: PVG, duration: 2h 40m }
