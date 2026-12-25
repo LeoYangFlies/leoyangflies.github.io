@@ -1602,6 +1602,16 @@ const mapData = interactive
     font-variant-numeric: normal;
   }
 
+  /* Clear space between the columns, so the headers don't run together. */
+  .lounges .info-table :global(.c-lounge),
+  .lounges .info-table :global(.c-terminal) {
+    padding-right: 1.25rem;
+  }
+
+  .leg-info.lounges {
+    width: min(25.5rem, calc(100% - 0.5rem));
+  }
+
   .info-table :global(.word) {
     font-weight: 700;
   }
