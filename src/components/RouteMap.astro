@@ -179,10 +179,7 @@ const arcs = ordered.map(({ leg }, i) => {
 // With a handful of routes, each one is reachable with the Tab key too.
 const tabbable = interactive && arcs.length <= 15;
 
-// On the Logbook, airports with lounges and the busiest hubs keep their codes even in a crowd.
 const hasLounges = interactive && airports.some((code) => lounges[code]);
-const movements = (code: string) =>
-  legs.reduce((sum, l) => sum + (l.from === code || l.to === code ? (l.weight ?? 1) : 0), 0);
 const points = airports.map((code) => {
   const ap = getAirport(code);
   const visited = interactive ? lounges[code] : undefined;
@@ -193,7 +190,6 @@ const points = airports.map((code) => {
     lat: ap.lat,
     lounges: visited,
     ring: visited ? true : undefined,
-    priority: hasLounges ? movements(code) + (visited ? 1000 : 0) : undefined,
   };
 });
 
@@ -366,8 +362,8 @@ const mapData = interactive
         {hasLounges && (
           <p>
             <svg class="ring-key" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="8" r="6.6" />
-              <circle class="center" cx="8" cy="8" r="3.4" />
+              <circle cx="8" cy="8" r="6.2" />
+              <circle class="center" cx="8" cy="8" r="3.7" />
             </svg>
             <span class="with-mouse">Hover over</span><span class="with-touch">Tap</span> an airport with a ring to see the
             lounges I’ve visited there.
@@ -409,7 +405,7 @@ const mapData = interactive
   const MAX_ZOOM = 60;
   const DETAIL_ZOOM = 4; // switch to the detailed coastline from here
   type LonLat = [number, number];
-  type Pt = { code: string; city: string; lon: number; lat: number; lounges?: AirportLounge[]; ring?: boolean; priority?: number };
+  type Pt = { code: string; city: string; lon: number; lat: number; lounges?: AirportLounge[]; ring?: boolean };
   type Leg = {
     a: LonLat;
     b: LonLat;
@@ -1379,6 +1375,11 @@ const mapData = interactive
   }
 
   /* Airports with lounges have a ring around the dot, and respond to the cursor on both the dot and the code. */
+  .airports :global(.has-lounges .dot) {
+    stroke: none;
+    r: calc(3px * var(--mark, 1));
+  }
+
   .airports :global(.ring) {
     fill: var(--surface);
     stroke: var(--ink);

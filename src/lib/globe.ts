@@ -7,11 +7,6 @@ export interface LabelPoint {
   code: string;
   x: number;
   y: number;
-  /**
-   * How much this airport's code matters. Airports at HUB or above keep their code even in
-   * a crowd, where close neighbours' codes are otherwise hidden together.
-   */
-  priority?: number;
   /** Drawn with a ring around its dot (airports with lounges), so its code sits further out. */
   ring?: boolean;
 }
@@ -45,7 +40,7 @@ interface Box {
 const CODE_W = 27; // width of a three-letter code
 const CAP_H = 9.5; // height of its capitals
 const DOT_R = 3.5; // airport dot radius
-export const RING_R = 6.4; // radius of the ring around airports with lounges
+export const RING_R = 5.1; // radius of the ring around airports with lounges
 const HALO = 1.5; // breathing room kept around labels and dots
 const LABEL_GAP = 7; // minimum space between two codes
 const DOT_GAP = 4; // minimum space between a code and another airport's dot
@@ -76,8 +71,6 @@ const NEAR_LABEL_COST = 0.9;
 const NEAR_DOT_PX = 9; // and likewise codes crowding someone else's dot
 const NEAR_DOT_COST = 0.8;
 const STAY_BONUS = 0.35; // keep last frame's spot unless a move is clearly better
-// Airports at or above this priority always get a code if there's any room for one.
-export const HUB = 10;
 const NEIGHBOUR_PX = 90; // how far a cluster reaches when working out "outward"
 
 interface Spot extends Omit<LabelPlacement, 'spot'> {
@@ -139,7 +132,7 @@ export function labelsThatFit(
 ): Map<string, LabelPlacement> {
   const pts = points.filter((p) => p.x >= 0 && p.x <= size && p.y >= 0 && p.y <= size);
   const plainSpots = spotsFor(scale);
-  const ringSpots = spotsFor(scale, RING_R + 0.6);
+  const ringSpots = spotsFor(scale, RING_R);
   const spotsOf = (p: LabelPoint) => (p.ring ? ringSpots : plainSpots);
   const pad = HALO * scale;
   const labelPad = LABEL_GAP * scale; // codes never come closer to each other than this
@@ -147,7 +140,7 @@ export function labelsThatFit(
   const dotR = (DOT_R + HALO) * scale;
   const minGap = (DOT_R * 2 + 3) * scale;
   const square = (p: LabelPoint, r: number): Box => ({ x0: p.x - r, y0: p.y - r, x1: p.x + r, y1: p.y + r });
-  const dotBox = (p: LabelPoint): Box => square(p, p.ring ? RING_R * scale + pad : dotR);
+  const dotBox = (p: LabelPoint): Box => square(p, p.ring ? RING_R * scale : dotR);
   const inside = (b: Box) => b.x0 >= 2 && b.y0 >= 2 && b.x1 <= size - 2 && b.y1 <= size - 2;
 
   // Route samples counted on a 3px raster, so the number under a code's box is a quick sum.
@@ -188,7 +181,7 @@ export function labelsThatFit(
   // Every spot that is on screen and clear of all other dots, with its own cost.
   type Option = { i: number; box: Box; cost: number };
   // A code's spots stay within this distance of its dot (plus the margins that matter).
-  const spotReach = (CODE_W + RING_R + 3.1 + NEAR_DOT_PX + RING_R + HALO) * scale;
+  const spotReach = (CODE_W + RING_R + 2.5 + NEAR_DOT_PX + RING_R + HALO) * scale;
   const options: Option[][] = pts.map((p, n) => {
     const nearby = pts.filter((q) => q !== p && Math.abs(q.x - p.x) < spotReach && Math.abs(q.y - p.y) < spotReach);
     if (nearby.some((q) => dist(p, q) < minGap)) return [];
@@ -350,71 +343,7 @@ export function labelsThatFit(
             changed = true;
           }
   }
-
-  if (pts.some((p) => p.priority !== undefined)) addByPriority();
   return result;
-
-  /**
-   * The layout above leaves crowded areas blank to stay airy. Add back only the few codes
-   * people look for: airports with lounges and the busiest hubs, most important first. They
-   * may take the place of a lesser airport's code, or cover a lesser neighbour's dot.
-   */
-  function addByPriority() {
-    const rank = (p: LabelPoint) => p.priority ?? 0;
-    const tight = 2.5 * scale;
-    const boxes = new Map<string, Box>();
-    const byCode = new Map(pts.map((p, i) => [p.code, i]));
-    for (const p of pts) {
-      const at = result.get(p.code);
-      if (at) boxes.set(p.code, spotsOf(p)[at.spot].box(p.x, p.y));
-    }
-    const queue = pts.filter((p) => !result.has(p.code) && rank(p) >= HUB).sort((a, b) => rank(b) - rank(a));
-    while (queue.length) {
-      const p = queue.shift()!;
-      const n = byCode.get(p.code)!;
-      const nearby = pts.filter((q) => q !== p && Math.abs(q.x - p.x) < spotReach && Math.abs(q.y - p.y) < spotReach);
-      // Right on top of an airport that already has its code: wait for more zoom.
-      if (nearby.some((q) => result.has(q.code) && rank(q) >= rank(p) && dist(p, q) < minGap)) continue;
-      const out = outward[n];
-      const was = previous?.get(p.code)?.spot;
-      let best: { i: number; box: Box; cost: number; evict: string[] } | undefined;
-      spotsOf(p).forEach((s, i) => {
-        const box = s.box(p.x, p.y);
-        if (!inside(box)) return;
-        let cost = SPOT_COST[i] + OUTWARD_WEIGHT * out.strength * ((1 - (s.dir[0] * out.x + s.dir[1] * out.y)) / 2);
-        cost += Math.min(LINE_COST_MAX, LINE_COST * linesUnder(box));
-        if (i === was) cost -= STAY_BONUS;
-        const evict: string[] = [];
-        for (const [code, other] of boxes) {
-          if (!overlaps(box, other, tight)) continue;
-          if (rank(pts[byCode.get(code)!]) >= rank(p)) return;
-          evict.push(code);
-          cost += 2;
-        }
-        for (const q of nearby) {
-          const labelled = result.has(q.code) && !evict.includes(q.code);
-          const qb = square(q, (q.ring && labelled ? RING_R + 0.6 : DOT_R) * scale);
-          if (overlaps(box, qb, 0.5 * scale)) {
-            if (labelled || rank(q) >= rank(p)) return;
-            cost += 1.5;
-          } else {
-            const gap = gapBetween(box, qb);
-            if (gap < NEAR_DOT_PX * scale) cost += NEAR_DOT_COST * (1 - gap / (NEAR_DOT_PX * scale));
-          }
-        }
-        if (!best || cost < best.cost) best = { i, box, cost, evict };
-      });
-      if (!best) continue;
-      for (const code of best.evict) {
-        result.delete(code);
-        boxes.delete(code);
-        if (rank(pts[byCode.get(code)!]) >= HUB) queue.push(pts[byCode.get(code)!]);
-      }
-      const s = spotsOf(p)[best.i];
-      result.set(p.code, { dx: s.dx, dy: s.dy, anchor: s.anchor, spot: best.i });
-      boxes.set(p.code, best.box);
-    }
-  }
 }
 
 /**
