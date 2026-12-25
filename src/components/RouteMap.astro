@@ -531,6 +531,7 @@ const mapData = interactive
     }
 
     function markAirport() {
+      figure.classList.toggle('has-airport', !!airport);
       for (const g of els.airports.children) {
         g.classList.toggle('active', !!airport && (g as SVGGElement).dataset.code === airport.code);
       }
@@ -1300,14 +1301,16 @@ const mapData = interactive
   .interactive:not(.dragging) .arcs:has(.leg.hovered) .leg:not(.hovered) .arc,
   .interactive .arcs:has(.leg.pressing) .leg:not(.pressing) .arc,
   .interactive .arcs:has(.hit:focus-visible) .leg:not(:has(.hit:focus-visible)) .arc,
-  .has-selection .leg:not(.selected) .arc {
+  .has-selection .leg:not(.selected) .arc,
+  .has-airport .leg .arc {
     opacity: 0.2;
   }
 
   .interactive:not(.dragging) .arcs:has(.leg.hovered) .leg:not(.hovered) :global(.arrow),
   .interactive .arcs:has(.leg.pressing) .leg:not(.pressing) :global(.arrow),
   .interactive .arcs:has(.hit:focus-visible) .leg:not(:has(.hit:focus-visible)) :global(.arrow),
-  .has-selection .leg:not(.selected) :global(.arrow) {
+  .has-selection .leg:not(.selected) :global(.arrow),
+  .has-airport .leg :global(.arrow) {
     fill-opacity: 0.2;
     stroke-opacity: 0.2;
   }
@@ -1332,13 +1335,13 @@ const mapData = interactive
     stroke-width: calc(2.2px * var(--mark, 1));
   }
 
-  .airports :global(.has-lounges.active .dot) {
-    fill: var(--red);
-    stroke: var(--red);
+  /* Showing an airport's lounges works like choosing a route: it glows, everything else fades back. */
+  .has-airport .airports :global(.airport.active .dot) {
+    filter: url(#route-glow);
   }
 
-  .airports :global(.has-lounges.active text) {
-    fill: var(--red);
+  .has-airport .airports :global(.airport:not(.active)) {
+    opacity: 0.2;
   }
 
   .airports :global(.dot-hit) {
