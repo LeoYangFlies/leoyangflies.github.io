@@ -4,11 +4,11 @@
 #   airport   airport code (must be an airport in the flight log)
 #   name      the lounge's name
 #   terminal  e.g. T1, Terminal 4, Satellite 2 (optional)
-#   access    how Leo got in, as a list. Each one is written as:
+#   access    only how Leo himself got in (not every way in), as a list. Each one is written as:
 #               CX First, JL Business          airline code, then the cabin flown
 #               oneworld Emerald               alliance (oneworld, Star Alliance, SkyTeam), then the status
 #               Amex Platinum                  credit card
 #               Priority Pass                  anything else is shown as plain words
 #
 # Example:
-# - { airport: HKG, name: The Pier, terminal: T1, access: [CX First, oneworld Emerald] }
+# - { airport: HKG, name: The Pier, terminal: T1, access: [CX First] }
