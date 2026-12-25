@@ -355,10 +355,13 @@ img {
   margin-block: 1.6em;
 }
 
-/* Keep tall (portrait) photos from filling more than a screen. */
+/* Keep tall (portrait) photos from filling more than a screen. The full width (rather than auto)
+   lets the browser reserve each photo's space before it loads, so menu links land where they should. */
 .prose img {
   display: block;
-  width: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
   max-height: min(85vh, 40rem);
   margin-inline: auto;
 }
@@ -367,10 +370,16 @@ img {
   margin: 1.8em 0;
 }
 
+.prose figure img {
+  margin-block: 0;
+}
+
 .prose figcaption {
   font-size: var(--step--1);
+  line-height: 1.45;
   color: var(--muted);
-  margin-top: 0.5em;
+  margin-top: 0.55em;
+  text-align: center;
 }
 
 .prose hr {

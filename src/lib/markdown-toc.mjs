@@ -74,3 +74,25 @@ export const tocPlugin = {
     },
   },
 };
+
+// Photos with a visible caption: write the caption in quotes after the file name,
+//   ![What the photo shows](./images/x/01.jpg "The caption")
+// and the photo becomes a <figure> with the caption underneath.
+export const captionPlugin = {
+  name: 'leo-flies-captions',
+  element: {
+    filter: ['p'],
+    visit(node, ctx) {
+      const inner = node.children.filter((c) => !isBlank(c));
+      if (inner.length !== 1) return;
+      const [img] = inner;
+      const caption = img.type === 'element' && img.tagName === 'img' && img.properties?.title;
+      if (!caption) return;
+      const { title, ...properties } = img.properties;
+      ctx.replaceNode(
+        node,
+        h('figure', {}, [{ ...img, properties }, h('figcaption', {}, [{ type: 'text', value: String(caption) }])]),
+      );
+    },
+  },
+};
