@@ -18,7 +18,7 @@ liked:
   - 'Good value with the stay 3, pay 2 offer'
 disliked:
   - 'Butlers who mostly just booked our boats'
-  - 'Bad Wi-Fi'
+  - 'Wi-Fi so bad you’re better off using cellular'
   - 'Not much within walking distance, and annoying to reach by road'
   - 'No views from the villa beyond its own courtyard'
 cover: ./images/the-siam-bangkok/40-main-building.jpg
@@ -29,7 +29,7 @@ Welcome to my first hotel review! I spent a lovely long weekend in Bangkok with 
 
 Coming out of the stay, I was most impressed by our (upgraded) villa, the breakfast and the overall design of the public spaces. While I love to travel in general, I’m less seasoned at reviewing hotels, so bear with me if anything is missing or mistaken. The photos are also a mix of day and night, and of phone and camera, and they aren’t always in chronological order.
 
-**In this review:** [Booking](#booking) · [Check-in and the lobby](#check-in-and-the-lobby) · [Our Courtyard Pool Villa](#our-courtyard-pool-villa) · [A gift every night](#a-gift-every-night) · [Breakfast](#breakfast) · [Dinner and other venues](#dinner-and-other-venues) · [The Opium Spa](#the-opium-spa) · [The pool](#the-pool) · [Location and the shuttle boat](#location-and-the-shuttle-boat) · [Around the hotel](#around-the-hotel) · [The butler service](#the-butler-service) · [Check-out and verdict](#check-out-and-verdict)
+**In this review:** [Booking](#booking) · [Location and the shuttle boat](#location-and-the-shuttle-boat) · [Check-in and the lobby](#check-in-and-the-lobby) · [Our Courtyard Pool Villa](#our-courtyard-pool-villa) · [A gift every night](#a-gift-every-night) · [Breakfast](#breakfast) · [Dinner and other venues](#dinner-and-other-venues) · [The Opium Spa](#the-opium-spa) · [The pool](#the-pool) · [Around the hotel](#around-the-hotel) · [The butler service](#the-butler-service) · [Check-out and verdict](#check-out-and-verdict)
 
 ## Booking
 
@@ -37,7 +37,21 @@ The Siam is an independent hotel in Bangkok’s Dusit district, facing the Chao 
 
 We originally booked a Siam Suite, the base room type, on GHA Discovery’s website for November 26 to 29. With the stay 3, pay 2 offer, the three nights cost us $1,640 (55,730 baht), or about $547 a night. Given the caliber of the hotel, I’d call that good value, and the upgrade made it even better.
 
-The hotel is tucked further into the city than some of the large chain hotels. To me that feels like an advantage rather than an inconvenience, because it makes the place feel like a retreat rather than a corporate hotel. It does mean that getting there isn’t quite as easy, but fortunately, like most luxury hotels on the river, The Siam runs its own shuttle boat, which I’ll cover later.
+## Location and the shuttle boat
+
+The hotel is tucked further into the city than some of the large chain hotels. To me that feels like an advantage rather than an inconvenience, because it makes the place feel like a retreat rather than a corporate hotel. It does mean that getting around isn’t quite as easy: not much is walkable, so you’ll need transport to go almost anywhere.
+
+Fortunately, the hotel has its own pier and, like many luxury hotels on the river, its own shuttle boat. It runs south to Sathorn Pier, next to the Saphan Taksin BTS Skytrain station, and takes about 30 to 40 minutes.
+
+The boat runs five times a day, which covers most of the times you might want to leave or return, unless you’re heading out very early or at a specific in-between time. I strongly recommend booking it, especially for the way back, because otherwise the boat won’t know to stop at the pier you’re at. We took it into the city on both days and back on the first, and returned by taxi on the second.
+
+The boat is long and narrow, with tables and seating all the way along it. You’re given chilled boxed water when you board, wherever that might be.
+
+![The wooden interior of the boat by day, with wicker chairs, small tables and the river on both sides](./images/the-siam-bangkok/38-boat-day.jpg "The shuttle boat by day")
+
+![The same boat at night, with warm lights and the city passing by](./images/the-siam-bangkok/39-boat-night.jpg "The shuttle boat by night, the better time to ride it")
+
+The ride was much more pleasant at night than during the day because of the heat. Overall, it’s a very appreciated service, since without it the hotel is quite annoying to reach by land.
 
 ## Check-in and the lobby
 
@@ -101,13 +115,13 @@ Further in, there’s a walk-in closet, with an antique vanity on the opposite s
 
 ![An antique wooden vanity with a tall mirror, two sets of drawers and a leather stool](./images/the-siam-bangkok/12-vanity.jpg "The antique vanity")
 
-At the far end is the large bathroom, with a double vanity, a HUGE bathtub (with three types of bath salts, though we didn’t end up using it), and a toilet and shower on the opposite wall, each behind its own door.
+At the far end is the large bathroom, with a double vanity, a HUGE bathtub (with three types of bath salts, though we didn’t end up using it), and a toilet and shower on the opposite wall, each behind its own door. The toiletries are the hotel’s own rather than from an outside brand.
 
 ![Two black basins on a marble counter, with tall mirrors and white subway tiles](./images/the-siam-bangkok/13-double-vanity.jpg "The double vanity")
 
 ![A very large stone bathtub filling from a wall-mounted tap, with bathrobes hanging beside it](./images/the-siam-bangkok/14-bathtub.jpg "The bathtub, which really is HUGE")
 
-Overall, the villa is very nice, and it’s really what a city retreat should feel like. Two negatives stood out, though. The Wi-Fi is there, but it’s quite bad. And there are essentially no views from the entire villa, because all you see from inside is your own courtyard. The views didn’t bother us, though, and overall we very much enjoyed our stay here.
+Overall, the villa is very nice, and it’s really what a city retreat should feel like. Two negatives stood out, though. The Wi-Fi is there, but it’s bad enough that I’d recommend any modern human use cellular data and a hotspot instead. And there are essentially no views from the entire villa, because all you see from inside is your own courtyard. The views didn’t bother us, though, and overall we very much enjoyed our stay here.
 
 ## A gift every night
 
@@ -218,20 +232,6 @@ I’m no expert, so I can’t really comment on how good the technique was. What
 The Siam has an outdoor lap pool facing the Chao Phraya, as well as a gym. We didn’t use either, and I didn’t go out of my way to find the gym, but I must say the pool looks incredible.
 
 ![A long green-tiled pool seen through an arch covered in vines, with a fountain in front](./images/the-siam-bangkok/37-pool.jpg "The outdoor pool")
-
-## Location and the shuttle boat
-
-Not much is walkable from The Siam, so you’ll need transport to go almost anywhere. The good news is that the hotel has its own pier and, like many luxury hotels on the river, its own shuttle boat. It runs south to Sathorn Pier, next to the Saphan Taksin BTS Skytrain station, and takes about 30 to 40 minutes.
-
-The boat runs five times a day, which covers most of the times you might want to leave or return, unless you’re heading out very early or at a specific in-between time. I strongly recommend booking it, especially for the way back, because otherwise the boat won’t know to stop at the pier you’re at. We took it into the city on both days and back on the first, and returned by taxi on the second.
-
-The boat is long and narrow, with tables and seating all the way along it. You’re given chilled boxed water when you board, wherever that might be.
-
-![The wooden interior of the boat by day, with wicker chairs, small tables and the river on both sides](./images/the-siam-bangkok/38-boat-day.jpg "The shuttle boat by day")
-
-![The same boat at night, with warm lights and the city passing by](./images/the-siam-bangkok/39-boat-night.jpg "The shuttle boat by night, the better time to ride it")
-
-The ride was much more pleasant at night than during the day because of the heat. Overall, it’s a very appreciated service, since without it the hotel is quite annoying to reach by land.
 
 ## Around the hotel
 
