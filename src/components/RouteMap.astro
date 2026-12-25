@@ -7,7 +7,7 @@ import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath }
 import { feature } from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
 import { getAirport } from '../data/airports';
-import { ARROW_PATH, arrowMarks, labelsThatFit, routeSamples, type LabelPlacement } from '../lib/globe';
+import { ARROW_PATH, RING_R, arrowMarks, labelsThatFit, routeSamples, type LabelPlacement } from '../lib/globe';
 import type { AirportLounge } from '../lib/lounges';
 
 export interface MapLeg {
@@ -179,9 +179,22 @@ const arcs = ordered.map(({ leg }, i) => {
 // With a handful of routes, each one is reachable with the Tab key too.
 const tabbable = interactive && arcs.length <= 15;
 
+// On the Logbook, airports with lounges and the busiest hubs keep their codes even in a crowd.
+const hasLounges = interactive && airports.some((code) => lounges[code]);
+const movements = (code: string) =>
+  legs.reduce((sum, l) => sum + (l.from === code || l.to === code ? (l.weight ?? 1) : 0), 0);
 const points = airports.map((code) => {
   const ap = getAirport(code);
-  return { code, city: ap.city, lon: ap.lon, lat: ap.lat, lounges: interactive ? lounges[code] : undefined };
+  const visited = interactive ? lounges[code] : undefined;
+  return {
+    code,
+    city: ap.city,
+    lon: ap.lon,
+    lat: ap.lat,
+    lounges: visited,
+    ring: visited ? true : undefined,
+    priority: hasLounges ? movements(code) + (visited ? 1000 : 0) : undefined,
+  };
 });
 
 // Airports on the visible side of the globe, with codes only where they have room.
@@ -202,7 +215,6 @@ const fit = labels
     })
   : new Map<string, LabelPlacement>();
 const fmt = (n: number) => n.toFixed(1);
-const hasLounges = points.some((p) => p.lounges);
 
 const top = [...legs].sort((p, q) => (q.weight ?? 1) - (p.weight ?? 1)).slice(0, 5);
 const summary = `${legs.length} ${legs.length === 1 ? 'route' : 'routes'}: ${top
@@ -294,8 +306,9 @@ const mapData = interactive
       </g>
       <g class="airports">
         {
-          [...dots].sort((p, q) => Number(!!p.lounges) - Number(!!q.lounges)).map((d) => (
-            <g class:list={['airport', d.lounges && 'has-lounges']}>
+          [...dots].sort((p, q) => Number(!!p.lounges && fit.has(p.code)) - Number(!!q.lounges && fit.has(q.code))).map((d) => (
+            <g class:list={['airport', d.lounges && fit.has(d.code) && 'has-lounges']}>
+              {d.lounges && fit.has(d.code) && <circle class="ring" cx={d.x} cy={d.y} r={RING_R * markScale} />}
               <circle class="dot" cx={d.x} cy={d.y} r={3.5 * markScale}>
                 <title>
                   {d.code}, {d.city}
@@ -348,7 +361,20 @@ const mapData = interactive
   </div>
   {
     interactive && (
-      <figcaption class="hint">Drag to turn, pinch or use the buttons to zoom, and tap or click a route for details.{hasLounges && <span class="lounge-key"> <span class="ring" aria-hidden="true" /> Hover over or tap a ringed airport to see the lounges I’ve visited there.</span>}</figcaption>
+      <figcaption class="hint">
+        <p>Drag to turn, pinch or use the buttons to zoom, and tap or click a route for details.</p>
+        {hasLounges && (
+          <p>
+            <svg class="ring-key" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.6" />
+              <circle class="center" cx="8" cy="8" r="3.4" />
+            </svg>
+            <span class="with-mouse">Hover over</span><span class="with-touch">Tap</span> an airport with a ring to see the
+            lounges I’ve visited there.
+          </p>
+        )}
+        <p class="small-screen">For a better experience with the globe, use the desktop website.</p>
+      </figcaption>
     )
   }
 </figure>
@@ -357,7 +383,7 @@ const mapData = interactive
   import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo';
   import { feature } from 'topojson-client';
   import land110 from 'world-atlas/land-110m.json';
-  import { ARROW_PATH, arrowMarks, labelsThatFit, routeSamples, type LabelPlacement } from '../lib/globe';
+  import { ARROW_PATH, RING_R, arrowMarks, labelsThatFit, routeSamples, type LabelPlacement } from '../lib/globe';
   import type { AirportLounge } from '../lib/lounges';
 
   const NS = 'http://www.w3.org/2000/svg';
@@ -383,7 +409,7 @@ const mapData = interactive
   const MAX_ZOOM = 60;
   const DETAIL_ZOOM = 4; // switch to the detailed coastline from here
   type LonLat = [number, number];
-  type Pt = { code: string; city: string; lon: number; lat: number; lounges?: AirportLounge[] };
+  type Pt = { code: string; city: string; lon: number; lat: number; lounges?: AirportLounge[]; ring?: boolean; priority?: number };
   type Leg = {
     a: LonLat;
     b: LonLat;
@@ -460,7 +486,7 @@ const mapData = interactive
     // The airport whose lounges are showing. A click or tap pins the card; hovering doesn't.
     let airport: { code: string; pinned: boolean } | null = null;
     const hasLounges = data.airports.some((p) => p.lounges);
-    let visibleDots: (Pt & { x: number; y: number })[] = [];
+    let visibleDots: (Pt & { x: number; y: number; open: boolean })[] = [];
 
     const viewCenter = (): LonLat => {
       const [l, p] = projection.rotate();
@@ -492,9 +518,11 @@ const mapData = interactive
       lastLabels = fit;
       const frag = document.createDocumentFragment();
       // Airports with lounges go on top, so a neighbour's dot can't cover them.
-      for (const d of [...dots].sort((p, q) => Number(!!p.lounges) - Number(!!q.lounges))) {
+      // An airport opens its lounges, and gets its ring, only while its code is showing.
+      const marked = dots.map((d) => ({ ...d, open: !!d.lounges && fit.has(d.code) }));
+      for (const d of [...marked].sort((p, q) => Number(p.open) - Number(q.open))) {
         const g = document.createElementNS(NS, 'g');
-        g.setAttribute('class', d.lounges ? 'airport has-lounges' : 'airport');
+        g.setAttribute('class', d.open ? 'airport has-lounges' : 'airport');
         g.dataset.code = d.code;
         const circle = (cls: string, r: number) => {
           const c = document.createElementNS(NS, 'circle');
@@ -505,9 +533,10 @@ const mapData = interactive
           g.appendChild(c);
           return c;
         };
+        if (d.open) circle('ring', RING_R);
         const dot = circle('dot', 3.5);
-        if (d.lounges) {
-          circle('dot-hit', 11);
+        if (d.open) {
+          circle('dot-hit', 12);
         } else if (!hasLounges) {
           // On globes with lounges, airports without any don't react at all.
           const title = document.createElementNS(NS, 'title');
@@ -521,12 +550,25 @@ const mapData = interactive
           t.setAttribute('y', f1(d.y + spot.dy));
           t.setAttribute('text-anchor', spot.anchor);
           t.textContent = d.code;
+          if (d.open) {
+            // A roomy, invisible target around the code.
+            const m = data.markScale;
+            const w = 27 * m;
+            const left = spot.anchor === 'start' ? 0 : spot.anchor === 'end' ? -w : -w / 2;
+            const hit = document.createElementNS(NS, 'rect');
+            hit.setAttribute('class', 'code-hit');
+            hit.setAttribute('x', f1(d.x + spot.dx + left - 3 * m));
+            hit.setAttribute('y', f1(d.y + spot.dy - 13 * m));
+            hit.setAttribute('width', f1(w + 6 * m));
+            hit.setAttribute('height', f1(17 * m));
+            g.appendChild(hit);
+          }
           g.appendChild(t);
         }
         frag.appendChild(g);
       }
       els.airports.replaceChildren(frag);
-      visibleDots = dots;
+      visibleDots = marked;
       markAirport();
     }
 
@@ -796,7 +838,7 @@ const mapData = interactive
         return;
       }
       const dot = visibleDots.find((d) => d.code === code);
-      if (!dot?.lounges) return;
+      if (!dot?.lounges || !dot.open) return;
       closeInfo();
       airport = { code, pinned };
       markAirport();
@@ -820,7 +862,7 @@ const mapData = interactive
       const target = e.target as Element;
       const g = target.closest<SVGGElement>('.has-lounges');
       if (!g) return null;
-      if (target.tagName === 'text') return g.dataset.code ?? null;
+      if (target.matches('text, .code-hit')) return g.dataset.code ?? null;
       const box = svg.getBoundingClientRect();
       const k = data.size / box.width;
       const x = (e.clientX - box.left) * k;
@@ -830,7 +872,7 @@ const mapData = interactive
       let closestOther = Infinity;
       for (const d of visibleDots) {
         const dist = Math.hypot(d.x - x, d.y - y);
-        if (!d.lounges) {
+        if (!d.open) {
           closestOther = Math.min(closestOther, dist);
         } else if (dist < closest) {
           closest = dist;
@@ -1184,9 +1226,17 @@ const mapData = interactive
 
   /* A focus ring only for keyboard users, never after a click or drag. */
   .interactive .stage > svg:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 4px;
+    outline: none;
+  }
+
+  /* Drawn over the globe, since rounding the globe itself would clip codes near its edge. */
+  .interactive .stage:has(> svg:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--focus);
     border-radius: 50%;
+    pointer-events: none;
   }
 
   .controls {
@@ -1328,15 +1378,15 @@ const mapData = interactive
     stroke-width: calc(1.5px * var(--mark, 1));
   }
 
-  /* Airports with lounges are rings, and respond to the cursor on both the dot and the code. */
-  .airports :global(.has-lounges .dot) {
+  /* Airports with lounges have a ring around the dot, and respond to the cursor on both the dot and the code. */
+  .airports :global(.ring) {
     fill: var(--surface);
     stroke: var(--ink);
-    stroke-width: calc(2.2px * var(--mark, 1));
+    stroke-width: calc(1.4px * var(--mark, 1));
   }
 
   /* Showing an airport's lounges works like choosing a route: it glows, everything else fades back. */
-  .has-airport .airports :global(.airport.active .dot) {
+  .has-airport .airports :global(.airport.active :is(.ring, .dot)) {
     filter: url(#route-glow);
   }
 
@@ -1344,7 +1394,7 @@ const mapData = interactive
     opacity: 0.2;
   }
 
-  .airports :global(.dot-hit) {
+  .airports :global(:is(.dot-hit, .code-hit)) {
     fill: transparent;
     cursor: pointer;
   }
@@ -1372,13 +1422,43 @@ const mapData = interactive
     cursor: pointer;
   }
 
-  .hint .ring {
-    display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
-    border: 2px solid var(--ink);
-    border-radius: 50%;
-    background: var(--surface);
+  .hint p + p {
+    margin-top: 0.3rem;
+  }
+
+  .ring-key {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-right: 0.15rem;
+    vertical-align: -0.13rem;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+
+  .ring-key .center {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  .with-touch,
+  .small-screen {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .with-mouse {
+      display: none;
+    }
+    .with-touch {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .small-screen {
+      display: block;
+    }
   }
 
   /* ---------- Route details card ---------- */
