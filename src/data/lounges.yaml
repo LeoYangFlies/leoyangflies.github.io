@@ -3,7 +3,7 @@
 # One line per lounge, in the order they should appear. Fields:
 #   airport   airport code (must be an airport in the flight log)
 #   name      the lounge's name
-#   terminal  e.g. T1, Terminal 4, Satellite 2 (optional)
+#   terminal  just the number or letter, e.g. 1 or B (optional)
 #   access    only how Leo himself got in (not every way in), as a list. Each one is written as:
 #               CX First, JL Business          airline code, then the cabin flown
 #               oneworld Emerald               alliance (oneworld, Star Alliance, SkyTeam), then the status
@@ -11,4 +11,36 @@
 #               Priority Pass                  anything else is shown as plain words
 #
 # Example:
-# - { airport: HKG, name: The Pier, terminal: T1, access: [CX First] }
+# - { airport: HKG, name: The Pier, terminal: 1, access: [CX First] }
+
+# Hong Kong
+- { airport: HKG, name: "Cathay Pacific The Pier, Business", terminal: 1, access: [CX Business, oneworld Sapphire] }
+- { airport: HKG, name: Cathay Pacific The Deck, terminal: 1, access: [CX Business, oneworld Sapphire] }
+- { airport: HKG, name: Cathay Pacific The Bridge, terminal: 1, access: [CX Business, oneworld Sapphire] }
+- { airport: HKG, name: The Qantas Hong Kong Lounge, terminal: 1, access: [oneworld Sapphire] }
+- { airport: HKG, name: The Centurion Lounge, terminal: 1, access: [Amex Platinum] }
+- { airport: HKG, name: "Plaza Premium Lounge, Rhythms Landside", terminal: 2, access: [Amex Platinum] }
+
+# Taipei Taoyuan
+- { airport: TPE, name: Starlux Galactic Lounge, terminal: 2, access: [JX Business] }
+- { airport: TPE, name: Cathay Pacific Lounge, terminal: 1, access: [oneworld Sapphire] }
+
+# Tokyo Haneda
+- { airport: HND, name: JAL Sakura Lounge, terminal: 3, access: [JL Business, oneworld Sapphire] }
+- { airport: HND, name: Cathay Pacific Lounge, terminal: 3, access: [oneworld Sapphire] }
+- { airport: HND, name: The Centurion Lounge, terminal: 3, access: [Amex Platinum] }
+
+# New York
+- { airport: JFK, name: Greenwich Lounge, terminal: 8, access: [oneworld Sapphire] }
+- { airport: JFK, name: American Airlines Admirals Club, terminal: 8, access: [oneworld Sapphire] }
+- { airport: LGA, name: The Centurion Lounge, terminal: B, access: [Amex Platinum] }
+- { airport: EWR, name: United Polaris Lounge, terminal: C, access: [UA Business] }
+# The BA lounge on an American business class ticket: unusual, but confirmed by Leo.
+- { airport: EWR, name: British Airways Galleries Lounge, terminal: B, access: [AA Business] }
+
+# San Francisco
+- { airport: SFO, name: The Centurion Lounge (temporary location), terminal: 2, access: [Amex Platinum] }
+- { airport: SFO, name: Alaska Lounge, terminal: 1, access: [AA Business] }
+
+# Helsinki
+- { airport: HEL, name: Finnair Business Lounge (non-Schengen), access: [oneworld Sapphire] }

@@ -1565,6 +1565,13 @@ const mapData = interactive
     padding-block: 0.45rem;
   }
 
+  /* More room for airports with several lounges, where the globe is big enough. */
+  @media (min-width: 48rem) {
+    .leg-info.lounges .info-table {
+      max-height: 21rem;
+    }
+  }
+
   .info-table :global(td.c-access) {
     padding-right: 0;
   }
