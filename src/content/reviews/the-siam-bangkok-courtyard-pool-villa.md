@@ -29,13 +29,27 @@ Welcome to my first hotel review! I spent a lovely long weekend in Bangkok with 
 
 Coming out of the stay, I was most impressed by our (upgraded) villa, the breakfast and the overall design of the public spaces. While I love to travel in general, I’m less seasoned at reviewing hotels, so bear with me if anything is missing or mistaken. The photos are also a mix of day and night, and of phone and camera, and they aren’t always in chronological order.
 
-**In this review:** [Booking](#booking) · [Location and the shuttle boat](#location-and-the-shuttle-boat) · [Check-in and the lobby](#check-in-and-the-lobby) · [Our Courtyard Pool Villa](#our-courtyard-pool-villa) · [A gift every night](#a-gift-every-night) · [Breakfast](#breakfast) · [Dinner and other venues](#dinner-and-other-venues) · [The Opium Spa](#the-opium-spa) · [The pool](#the-pool) · [Around the hotel](#around-the-hotel) · [The butler service](#the-butler-service) · [Check-out and verdict](#check-out-and-verdict)
+**In this review:** [Booking](#booking) · [Check-in and the lobby](#check-in-and-the-lobby) · [Location and the shuttle boat](#location-and-the-shuttle-boat) · [Our Courtyard Pool Villa](#our-courtyard-pool-villa) · [A gift every night](#a-gift-every-night) · [Breakfast](#breakfast) · [Dinner and other venues](#dinner-and-other-venues) · [The Opium Spa](#the-opium-spa) · [The pool](#the-pool) · [Around the hotel](#around-the-hotel) · [The butler service](#the-butler-service) · [Check-out and verdict](#check-out-and-verdict)
 
 ## Booking
 
 The Siam is an independent hotel in Bangkok’s Dusit district, facing the Chao Phraya River. It was designed by Bill Bensley and has just 28 suites and 10 villas.
 
 We originally booked a Siam Suite, the base room type, on GHA Discovery’s website for November 26 to 29. With the stay 3, pay 2 offer, the three nights cost us $1,640 (55,730 baht), or about $547 a night. Given the caliber of the hotel, I’d call that good value, and the upgrade made it even better.
+
+## Check-in and the lobby
+
+We arrived at around 7:30 in the evening, after a sprawling hour-and-a-half taxi ride from the airport. Bangkok traffic was sure hitting!
+
+As our car pulled up, doormen opened the doors and helped us with our luggage. We walked into the beautiful lobby, with its hanging plants and plenty of seating, and staff directed us to a table for check-in. (There is a front desk, but it’s only for requests and check-out.) During the day, with all that sunshine, the lobby looks more like an indoor garden.
+
+![The Siam’s lobby seen through an archway, with ferns hanging over a central fountain and black-and-white checkered floors](./images/the-siam-bangkok/01-lobby.jpg "The lobby by day, more indoor garden than lobby")
+
+While we were being checked in, we were given cold towels and a welcome drink of passion fruit and coconut juice.
+
+![Two small bottles of juice, two rolled towels and an orchid on a wooden tray](./images/the-siam-bangkok/02-welcome-drinks.jpg "Welcome drinks and cold towels")
+
+Check-in was quick, as we were the only guests arriving at the time. We were delighted to find out that because of my dad’s GHA Titanium status (from a credit card status match), we’d been upgraded to a Courtyard Pool Villa, the second-best room type at the hotel.
 
 ## Location and the shuttle boat
 
@@ -53,25 +67,11 @@ The boat is long and narrow, with tables and seating all the way along it. You�
 
 The ride was much more pleasant at night than during the day because of the heat. Overall, it’s a very appreciated service, since without it the hotel is quite annoying to reach by land.
 
-## Check-in and the lobby
+## Our Courtyard Pool Villa
 
-We arrived at around 7:30 in the evening, after a sprawling hour-and-a-half taxi ride from the airport. Bangkok traffic was sure hitting!
-
-As our car pulled up, doormen opened the doors and helped us with our luggage. We walked into the beautiful lobby, with its hanging plants and plenty of seating, and staff directed us to a table for check-in. (There is a front desk, but it’s only for requests and check-out.) During the day, with all that sunshine, the lobby looks more like an indoor garden.
-
-![The Siam’s lobby seen through an archway, with ferns hanging over a central fountain and black-and-white checkered floors](./images/the-siam-bangkok/01-lobby.jpg "The lobby by day, more indoor garden than lobby")
-
-While we were being checked in, we were given cold towels and a welcome drink of passion fruit and coconut juice.
-
-![Two small bottles of juice, two rolled towels and an orchid on a wooden tray](./images/the-siam-bangkok/02-welcome-drinks.jpg "Welcome drinks and cold towels")
-
-Check-in was quick, as we were the only guests arriving at the time. We were delighted to find out that because of my dad’s GHA Titanium status (from a credit card status match), we’d been upgraded to a Courtyard Pool Villa, the second-best room type at the hotel.
-
-We were then shown to our villa through the corridor below, which leads to the main residence hall. All of the suites are in that building, but for villa guests it’s just another corridor, since each villa has its own outside entrance further into the grounds.
+After check-in, we were shown to our villa through the corridor below, which leads to the main residence hall. All of the suites are in that building, but for villa guests it’s just another corridor, since each villa has its own outside entrance further into the grounds.
 
 ![A covered marble walkway with black arched beams and planters on both sides](./images/the-siam-bangkok/03-corridor.jpg "The corridor between the lobby and the main residence hall")
-
-## Our Courtyard Pool Villa
 
 From the residence hall, a stairway leads down to an outdoor path that runs all the way to the pier. Our villa was about halfway along it, on the right.
 
