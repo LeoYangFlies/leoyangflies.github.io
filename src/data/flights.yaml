@@ -15,6 +15,9 @@
 
 
 # 2026
+- { date: 2026-12-20, airline: Cathay Pacific, flight: CX 360, from: HKG, to: PVG, aircraft: Airbus A330-300, cabin: Economy, seat: 39A, duration: 2h 39m }
+- { date: 2026-12-19, airline: Finnair, flight: AY 99, from: HEL, to: HKG, aircraft: Airbus A350-900, cabin: Premium Economy, seat: 21A, duration: 12h 7m }
+- { date: 2026-12-17, airline: Finnair, flight: AY 16, from: JFK, to: HEL, aircraft: Airbus A330-300, cabin: Premium Economy, duration: 8h 4m }
 - { date: 2026-12-06, airline: United Airlines, flight: UA 3556, from: ROC, to: EWR, aircraft: Embraer 175, cabin: Economy, seat: 11A, duration: 1h 6m }
 - { date: 2026-11-30, airline: Qatar Airways, flight: QR 703, from: DOH, to: JFK, aircraft: Boeing 777-300ER, cabin: Business, seat: 10A, duration: 14h 57m }
 - { date: 2026-11-29, airline: Malaysia Airlines, flight: MH 160, from: KUL, to: DOH, aircraft: Airbus A350-900, cabin: Business, duration: 8h 1m }
@@ -221,6 +224,3 @@
 - { date: 2010-03-07, airline: Juneyao Air, flight: HO 1209, from: PVG, to: SYX, aircraft: Airbus A320, cabin: Economy, duration: 3h 10m }
 
 # Added automatically after landing
-- { date: 2026-12-17, airline: Finnair, flight: AY 16, from: JFK, to: HEL, duration: 8h 10m }
-- { date: 2026-12-19, airline: Finnair, flight: AY 99, from: HEL, to: HKG, duration: 12h 15m }
-- { date: 2026-12-20, airline: Cathay Pacific, flight: CX 360, from: HKG, to: PVG, duration: 2h 40m }
