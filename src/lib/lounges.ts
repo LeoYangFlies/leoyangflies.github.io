@@ -29,6 +29,8 @@ const loungeSchema = z.object({
 const TONES: Record<string, string> = {
   first: 'first',
   business: 'business',
+  'premium economy': 'premium',
+  economy: 'economy',
   emerald: 'emerald',
   sapphire: 'sapphire',
   ruby: 'ruby',

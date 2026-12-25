@@ -1546,16 +1546,15 @@ const mapData = interactive
     color: var(--text);
   }
 
-  .info-table :global(.cabin-f),
-  .info-table :global(.cabin-j) {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--surface);
-  }
+  /* Cabin colours follow the scheme Cathay Pacific and JAL use: red, blue, and greens. */
+  .info-table :global(.cabin-f) { background: #c2272d; }
+  .info-table :global(.cabin-j) { background: #1a5fb0; }
+  .info-table :global(.cabin-pe) { background: #0b7a83; }
+  .info-table :global(.cabin-y) { background: #2f7d32; }
 
-  .info-table :global(.cabin-pe) {
-    border-color: var(--ink);
-    color: var(--ink);
+  .info-table :global(:is(.cabin-f, .cabin-j, .cabin-pe, .cabin-y)) {
+    border-color: transparent;
+    color: #fff;
   }
 
   /* Lounges: names may wrap; the access logo and word sit side by side. */
@@ -1616,10 +1615,12 @@ const mapData = interactive
     font-weight: 700;
   }
 
-  .info-table :global(.tone-first) { color: light-dark(#9b1c3b, #f28ba5); }
-  .info-table :global(.tone-business) { color: light-dark(#0f5c6e, #7cc3d4); }
+  .info-table :global(.tone-first) { color: light-dark(#c2272d, #ff7f84); }
+  .info-table :global(.tone-business) { color: light-dark(#1a5fb0, #79b4f7); }
+  .info-table :global(.tone-premium) { color: light-dark(#0b7a83, #56c5cc); }
+  .info-table :global(.tone-economy) { color: light-dark(#2f7d32, #7fce82); }
   .info-table :global(.tone-emerald) { color: light-dark(#0a7043, #5fcf9a); }
-  .info-table :global(.tone-sapphire) { color: light-dark(#1d4fd1, #93abff); }
+  .info-table :global(.tone-sapphire) { color: light-dark(#333fc4, #9a9fff); }
   .info-table :global(.tone-ruby) { color: light-dark(#b3163f, #ff8aa5); }
   .info-table :global(.tone-gold) { color: light-dark(#7d5c00, #e3bd5b); }
   .info-table :global(.tone-platinum) { color: light-dark(#59636e, #b4bec9); }
