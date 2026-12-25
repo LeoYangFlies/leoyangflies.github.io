@@ -29,13 +29,15 @@ Welcome to my first hotel review! I spent a lovely long weekend in Bangkok with 
 
 Coming out of the stay, I was most impressed by our (upgraded) villa, the breakfast and the overall design of the public spaces. While I love to travel in general, I’m less seasoned at reviewing hotels, so bear with me if anything is missing or mistaken. The photos are also a mix of day and night, and of phone and camera, and they aren’t always in chronological order.
 
-**In this review:** [Booking](#booking) · [Check-in and the lobby](#check-in-and-the-lobby) · [Location and the shuttle boat](#location-and-the-shuttle-boat) · [Our Courtyard Pool Villa](#our-courtyard-pool-villa) · [A gift every night](#a-gift-every-night) · [Breakfast](#breakfast) · [Dinner and other venues](#dinner-and-other-venues) · [The Opium Spa](#the-opium-spa) · [The pool](#the-pool) · [Around the hotel](#around-the-hotel) · [The butler service](#the-butler-service) · [Check-out and verdict](#check-out-and-verdict)
+**In this review:** [Booking and location](#booking-and-location) · [Check-in and the lobby](#check-in-and-the-lobby) · [Our Courtyard Pool Villa](#our-courtyard-pool-villa) · [A gift every night](#a-gift-every-night) · [Breakfast](#breakfast) · [Dinner and other venues](#dinner-and-other-venues) · [The Opium Spa](#the-opium-spa) · [The pool](#the-pool) · [The shuttle boat](#the-shuttle-boat) · [Around the hotel](#around-the-hotel) · [The butler service](#the-butler-service) · [Check-out and verdict](#check-out-and-verdict)
 
-## Booking
+## Booking and location
 
 The Siam is an independent hotel in Bangkok’s Dusit district, facing the Chao Phraya River. It was designed by Bill Bensley and has just 28 suites and 10 villas.
 
 We originally booked a Siam Suite, the base room type, on GHA Discovery’s website for November 26 to 29. With the stay 3, pay 2 offer, the three nights cost us $1,640 (55,730 baht), or about $547 a night. Given the caliber of the hotel, I’d call that good value, and the upgrade made it even better.
+
+The hotel is tucked further into the city than some of the large chain hotels. To me that feels like an advantage rather than an inconvenience, because it makes the place feel like a retreat rather than a corporate hotel. It does mean that getting around isn’t quite as easy: not much is walkable, so you’ll need transport to go almost anywhere. Fortunately, the hotel runs its own shuttle boat, which I’ll cover later.
 
 ## Check-in and the lobby
 
@@ -50,22 +52,6 @@ While we were being checked in, we were given cold towels and a welcome drink of
 ![Two small bottles of juice, two rolled towels and an orchid on a wooden tray](./images/the-siam-bangkok/02-welcome-drinks.jpg "Welcome drinks and cold towels")
 
 Check-in was quick, as we were the only guests arriving at the time. We were delighted to find out that because of my dad’s GHA Titanium status (from a credit card status match), we’d been upgraded to a Courtyard Pool Villa, the second-best room type at the hotel.
-
-## Location and the shuttle boat
-
-The hotel is tucked further into the city than some of the large chain hotels. To me that feels like an advantage rather than an inconvenience, because it makes the place feel like a retreat rather than a corporate hotel. It does mean that getting around isn’t quite as easy: not much is walkable, so you’ll need transport to go almost anywhere.
-
-Fortunately, the hotel has its own pier and, like many luxury hotels on the river, its own shuttle boat. It runs south to Sathorn Pier, next to the Saphan Taksin BTS Skytrain station, and takes about 30 to 40 minutes.
-
-The boat runs five times a day, which covers most of the times you might want to leave or return, unless you’re heading out very early or at a specific in-between time. I strongly recommend booking it, especially for the way back, because otherwise the boat won’t know to stop at the pier you’re at. We took it into the city on both days and back on the first, and returned by taxi on the second.
-
-The boat is long and narrow, with tables and seating all the way along it. You’re given chilled boxed water when you board, wherever that might be.
-
-![The wooden interior of the boat by day, with wicker chairs, small tables and the river on both sides](./images/the-siam-bangkok/38-boat-day.jpg "The shuttle boat by day")
-
-![The same boat at night, with warm lights and the city passing by](./images/the-siam-bangkok/39-boat-night.jpg "The shuttle boat by night, the better time to ride it")
-
-The ride was much more pleasant at night than during the day because of the heat. Overall, it’s a very appreciated service, since without it the hotel is quite annoying to reach by land.
 
 ## Our Courtyard Pool Villa
 
@@ -232,6 +218,20 @@ I’m no expert, so I can’t really comment on how good the technique was. What
 The Siam has an outdoor lap pool facing the Chao Phraya, as well as a gym. We didn’t use either, and I didn’t go out of my way to find the gym, but I must say the pool looks incredible.
 
 ![A long green-tiled pool seen through an arch covered in vines, with a fountain in front](./images/the-siam-bangkok/37-pool.jpg "The outdoor pool")
+
+## The shuttle boat
+
+The Siam has its own pier and, like many luxury hotels on the river, its own shuttle boat. It runs south to Sathorn Pier, next to the Saphan Taksin BTS Skytrain station, and takes about 30 to 40 minutes.
+
+The boat runs five times a day, which covers most of the times you might want to leave or return, unless you’re heading out very early or at a specific in-between time. I strongly recommend booking it, especially for the way back, because otherwise the boat won’t know to stop at the pier you’re at. We took it into the city on both days and back on the first, and returned by taxi on the second.
+
+The boat is long and narrow, with tables and seating all the way along it. You’re given chilled boxed water when you board, wherever that might be.
+
+![The wooden interior of the boat by day, with wicker chairs, small tables and the river on both sides](./images/the-siam-bangkok/38-boat-day.jpg "The shuttle boat by day")
+
+![The same boat at night, with warm lights and the city passing by](./images/the-siam-bangkok/39-boat-night.jpg "The shuttle boat by night, the better time to ride it")
+
+The ride was much more pleasant at night than during the day because of the heat. Overall, it’s a very appreciated service, since without it the hotel is quite annoying to reach by land.
 
 ## Around the hotel
 
