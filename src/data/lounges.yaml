@@ -60,3 +60,25 @@
 - { airport: CLT, name: The Centurion Lounge, access: [Amex Platinum] }
 - { airport: DTW, name: Delta Sky Club (Gate A18), terminal: McNamara, access: [Amex Platinum] }
 - { airport: BDL, name: Escape Lounge, terminal: A, access: [Amex Platinum] }
+
+# Shanghai (more Pudong lounges to come)
+- { airport: PVG, name: Cathay Pacific Lounge, terminal: 2, access: [oneworld Sapphire] }
+- { airport: SHA, name: China Eastern V21S Lounge (21M), terminal: 2, access: [MU Business] }
+
+# Japan: Narita, Kansai (closed March 2025), New Chitose, Naha
+- { airport: NRT, name: JAL Sakura Lounge, terminal: 2, access: [oneworld Sapphire] }
+- { airport: KIX, name: JAL Sakura Lounge, terminal: 1, access: [JX Business] }
+- { airport: CTS, name: JAL Diamond Premier Lounge (domestic), access: [JL First] }
+- { airport: OKA, name: JAL Sakura Lounge Annex, access: [oneworld Sapphire] }
+
+# Manila, Singapore, Rome
+- { airport: MNL, name: First Meridian Lounge, terminal: 3, access: [oneworld Sapphire] }
+- { airport: SIN, name: Singapore Airlines KrisFlyer Gold Lounge, terminal: 3, access: [Star Alliance Gold] }
+- { airport: FCO, name: Plaza Premium Lounge, terminal: 3, access: [HU Business, Amex Platinum] }
+
+# Los Angeles, Las Vegas, Pittsburgh, Toronto
+- { airport: LAX, name: American Airlines Flagship Lounge, terminal: 4, access: [AA Business, oneworld Sapphire] }
+- { airport: LAS, name: The Centurion Lounge, access: [Amex Platinum] }
+- { airport: PIT, name: The Club PIT, access: [Amex Platinum] }
+- { airport: YYZ, name: Plaza Premium Lounge (international), terminal: 3, access: [PR Business] }
+- { airport: YYZ, name: Air Canada Maple Leaf Lounge Express (US departures), terminal: 1, access: [AC Business] }
