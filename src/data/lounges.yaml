@@ -44,3 +44,19 @@
 
 # Helsinki
 - { airport: HEL, name: Finnair Business Lounge (non-Schengen), access: [oneworld Sapphire] }
+
+# Changbaishan: the airport's only lounge
+- { airport: NBS, name: First Class Lounge, terminal: 1, access: [DragonPass] }
+
+# Bangkok, Kuala Lumpur, Doha
+- { airport: BKK, name: Cathay Pacific Lounge, access: [MH Business, oneworld Sapphire] }
+- { airport: KUL, name: Malaysia Airlines Golden Lounge (Satellite), terminal: 1, access: [MH Business, oneworld Sapphire] }
+- { airport: DOH, name: Qatar Airways Al Mourjan Business Lounge – South, access: [QR Business] }
+
+# Frankfurt
+- { airport: FRA, name: Lufthansa First Class Terminal, access: [LH First] }
+
+# Charlotte, Detroit, Hartford
+- { airport: CLT, name: The Centurion Lounge, access: [Amex Platinum] }
+- { airport: DTW, name: Delta Sky Club (Gate A18), terminal: McNamara, access: [Amex Platinum] }
+- { airport: BDL, name: Escape Lounge, terminal: A, access: [Amex Platinum] }

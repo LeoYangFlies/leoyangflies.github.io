@@ -750,7 +750,8 @@ const mapData = interactive
         for (const a of l.access) {
           const item = document.createElement('span');
           item.className = 'access';
-          if (a.logo) {
+          // Alliance, card and membership logos show once their file is in src/assets/logos.
+          if (LOCAL_LOGOS[a.logo] || /^[A-Z0-9]{2}$/.test(a.logo)) {
             const badge = logo({ code: a.logo, airline: a.brand });
             if (a.logo === 'ONEWORLD') badge.classList.add('round');
             item.appendChild(badge);

@@ -44,6 +44,8 @@ const BRANDS: [RegExp, string, string][] = [
   [/^skyteam\s+/i, 'SKYTEAM', 'SkyTeam'],
   [/^amex\s+/i, 'AMEX', 'American Express'],
 ];
+// Memberships shown as a logo with their own name as the word.
+const PASSES: [RegExp, string, string][] = [[/^dragonpass$/i, 'DRAGONPASS', 'DragonPass']];
 
 /** "CX First", "oneworld Emerald" or "Amex Platinum" → a logo and a coloured word. */
 export function parseAccess(text: string, airlines: Map<string, string> = new Map()): LoungeAccess {
@@ -56,6 +58,9 @@ export function parseAccess(text: string, airlines: Map<string, string> = new Ma
   });
   for (const [pattern, logo, brand] of BRANDS) {
     if (pattern.test(s)) return make(logo, brand, s.replace(pattern, ''));
+  }
+  for (const [pattern, logo, brand] of PASSES) {
+    if (pattern.test(s)) return { logo, brand, word: brand, tone: 'plain' };
   }
   const airline = s.match(/^([A-Z0-9]{2})\s+(.+)$/);
   if (airline) return make(airline[1], airlines.get(airline[1]) ?? airline[1], airline[2]);
