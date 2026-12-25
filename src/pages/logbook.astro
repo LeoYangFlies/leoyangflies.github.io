@@ -5,6 +5,7 @@ import { getFlights, getStats, formatMinutes, fmt, routeLegs } from '../lib/flig
 import type { MapLeg } from '../components/RouteMap.astro';
 import { getAirport } from '../data/airports';
 import { getReviews, flightLinks, reviewUrl } from '../lib/reviews';
+import { getLounges } from '../lib/lounges';
 
 const flights = getFlights();
 const links = flightLinks(await getReviews());
@@ -80,6 +81,10 @@ const yearMax = Math.max(1, ...perYear.map((y) => y.count));
 
 const shortDate = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const laps = s.laps >= 0.1 ? s.laps.toFixed(1) : null;
+
+// Lounges visited, shown on the globe when an airport is hovered or tapped.
+const airlineNames = new Map(flights.flatMap((f) => (f.flight ? [[f.flight.slice(0, 2), f.airline] as const] : [])));
+const lounges = getLounges(s.airports, airlineNames);
 ---
 
 <Base title="Logbook" description={`Every flight Leo has logged: ${fmt(s.count)} flights and ${fmt(s.km)} km so far.`}>
@@ -103,7 +108,7 @@ const laps = s.laps >= 0.1 ? s.laps.toFixed(1) : null;
     {
       s.count > 0 && (
         <div class="overview">
-        <RouteMap legs={mapLegs} airports={s.airports} arrows={false} animate interactive class="map" />
+        <RouteMap legs={mapLegs} airports={s.airports} arrows={false} lounges={lounges} animate interactive class="map" />
         <dl class="facts">
           {s.minutes > 0 && (
             <div>
