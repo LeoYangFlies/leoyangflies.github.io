@@ -59,7 +59,7 @@ interface Props {
   shrinkArrows?: boolean;
   /** Draw direction arrows on the routes. */
   arrows?: boolean;
-  /** Lounges visited, by airport code: shown when an airport is hovered or tapped. */
+  /** Lounges visited, by airport code: shown when an airport is clicked or tapped. */
   lounges?: Record<string, AirportLounge[]>;
   class?: string;
 }
@@ -365,7 +365,7 @@ const mapData = interactive
               <circle cx="8" cy="8" r="6.2" />
               <circle class="center" cx="8" cy="8" r="3.7" />
             </svg>
-            <span class="with-mouse">Hover over</span><span class="with-touch">Tap</span> an airport with a ring to see the
+            Tap or click an airport with a ring to see the
             lounges I’ve visited there.
           </p>
         )}
@@ -479,8 +479,8 @@ const mapData = interactive
     const path = geoPath(projection);
     let zoom = 1;
     let selected: number | null = null;
-    // The airport whose lounges are showing. A click or tap pins the card; hovering doesn't.
-    let airport: { code: string; pinned: boolean } | null = null;
+    let airport: string | null = null; // the airport whose lounges are showing
+    let hoveredAirport: string | null = null;
     const hasLounges = data.airports.some((p) => p.lounges);
     let visibleDots: (Pt & { x: number; y: number; open: boolean })[] = [];
 
@@ -569,10 +569,15 @@ const mapData = interactive
     }
 
     function markAirport() {
-      figure.classList.toggle('has-airport', !!airport);
+      // The chosen airport stays lit; otherwise the one under the cursor, unless a route is chosen.
+      const lit = airport ?? (selected === null ? hoveredAirport : null);
+      let found = false;
       for (const g of els.airports.children) {
-        g.classList.toggle('active', !!airport && (g as SVGGElement).dataset.code === airport.code);
+        const on = !!lit && (g as SVGGElement).dataset.code === lit && g.classList.contains('has-lounges');
+        g.classList.toggle('active', on);
+        found ||= on;
       }
+      figure.classList.toggle('has-airport', found);
     }
 
     function drawLegs() {
@@ -767,8 +772,6 @@ const mapData = interactive
     }
 
     function closeInfo() {
-      clearTimeout(airportTimer);
-      airportCandidate = null;
       if (selected === null && !airport) return;
       selected = null;
       airport = null;
@@ -829,15 +832,11 @@ const mapData = interactive
     }
 
     /** Open the card of lounges at an airport, next to its dot. */
-    function openAirport(code: string, pinned: boolean) {
-      if (airport?.code === code) {
-        airport.pinned ||= pinned;
-        return;
-      }
+    function openAirport(code: string) {
       const dot = visibleDots.find((d) => d.code === code);
       if (!dot?.lounges || !dot.open) return;
       closeInfo();
-      airport = { code, pinned };
+      airport = code;
       markAirport();
       const n = dot.lounges.length;
       info.title.textContent = `${dot.city} (${dot.code})`;
@@ -879,41 +878,6 @@ const mapData = interactive
       // Clearly on a neighbour without lounges: do nothing.
       return closest > 6 && closestOther < closest ? null : best;
     }
-
-    // Like routes, an airport's card opens only once the cursor rests on it, and stays for
-    // a moment after it leaves, so there's time to move onto the card itself.
-    const AIRPORT_ENTER_MS = 150;
-    const AIRPORT_LEAVE_MS = 300;
-    let airportTimer = 0;
-    let airportCandidate: string | null = null;
-    function considerAirport(code: string | null) {
-      if (code === (airport?.code ?? null)) {
-        clearTimeout(airportTimer);
-        airportCandidate = null;
-        return;
-      }
-      if (code) {
-        if (selected !== null || code === airportCandidate) return; // a route's card stays until closed
-        airportCandidate = code;
-        clearTimeout(airportTimer);
-        airportTimer = window.setTimeout(() => openAirport(code, false), AIRPORT_ENTER_MS);
-      } else if (airportCandidate !== '') {
-        airportCandidate = '';
-        clearTimeout(airportTimer);
-        airportTimer = window.setTimeout(() => {
-          airportCandidate = null;
-          if (airport && !airport.pinned) closeInfo();
-        }, AIRPORT_LEAVE_MS);
-      }
-    }
-    info.box.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'touch') return;
-      clearTimeout(airportTimer);
-      airportCandidate = null;
-    });
-    info.box.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'touch' && airport) considerAirport(null);
-    });
 
     /** The middle of a route on screen, for opening its card from the keyboard. */
     function legMidpoint(g: SVGGElement): [number, number] {
@@ -997,45 +961,49 @@ const mapData = interactive
 
     const clearPressing = () => els.legs.forEach((g) => g.classList.remove('pressing'));
 
-    // Hover intent: a route lights up only once the cursor rests on it briefly, and the
-    // lit route stays lit while the cursor crosses others, so sweeping across the globe
-    // doesn't flicker. Leaving gets a short grace period too.
+    // Hover intent, the same for routes and for airports with lounges: one lights up only once
+    // the cursor rests on it briefly, and stays lit while the cursor crosses others, so
+    // sweeping across the globe doesn't flicker. Leaving gets a short grace period too.
+    // Details open on a click or tap, never on hover.
     const HOVER_ENTER_MS = 150;
     const HOVER_LEAVE_MS = 200;
-    let hovered: SVGGElement | null = null;
-    let hoverCandidate: SVGGElement | null = null;
+    type Hoverable = SVGGElement | string | null; // a route's element, or an airport's code
+    let hovered: Hoverable = null;
+    let hoverCandidate: Hoverable = null;
     let hoverTimer = 0;
-    const setHovered = (g: SVGGElement | null) => {
-      if (hovered === g) return;
-      hovered?.classList.remove('hovered');
-      hovered = g;
-      hovered?.classList.add('hovered');
+    const setHovered = (h: Hoverable) => {
+      if (hovered === h) return;
+      if (hovered instanceof SVGGElement) hovered.classList.remove('hovered');
+      hovered = h;
+      if (h instanceof SVGGElement) h.classList.add('hovered');
+      hoveredAirport = typeof h === 'string' ? h : null;
+      markAirport();
     };
     const clearHover = () => {
       clearTimeout(hoverTimer);
       hoverCandidate = null;
       setHovered(null);
     };
-    const considerHover = (g: SVGGElement | null) => {
-      if (g === hovered) {
-        // Back on (or still on) the lit route: cancel any pending change.
+    const considerHover = (h: Hoverable) => {
+      if (h === hovered) {
+        // Back on (or still on) the lit one: cancel any pending change.
         clearTimeout(hoverTimer);
-        hoverCandidate = g;
+        hoverCandidate = h;
         return;
       }
-      if (g === hoverCandidate) return; // already waiting to switch to this one
-      hoverCandidate = g;
+      if (h === hoverCandidate) return; // already waiting to switch to this one
+      hoverCandidate = h;
       clearTimeout(hoverTimer);
-      hoverTimer = window.setTimeout(() => setHovered(hoverCandidate), g ? HOVER_ENTER_MS : HOVER_LEAVE_MS);
+      hoverTimer = window.setTimeout(() => setHovered(hoverCandidate), h ? HOVER_ENTER_MS : HOVER_LEAVE_MS);
     };
+    const hoverableAt = (e: PointerEvent): Hoverable =>
+      airportAt(e) ?? (e.target as Element).closest<SVGGElement>('.leg');
     svg.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch' || pointers.size > 0) return;
-      considerAirport(airportAt(e));
-      considerHover((e.target as Element).closest<SVGGElement>('.leg'));
+      considerHover(hoverableAt(e));
     });
     svg.addEventListener('pointerleave', (e) => {
       if (e.pointerType === 'touch' || pointers.size > 0) return;
-      considerAirport(null);
       considerHover(null);
     });
     // Only a real drag (the pointer moved) or a pinch switches off the route highlights.
@@ -1052,12 +1020,13 @@ const mapData = interactive
       const legEl = (e.target as Element).closest<SVGGElement>('.leg');
       if (pointers.size === 0) {
         press = { x: e.clientX, y: e.clientY, leg: legEl ? Number(legEl.dataset.leg) : null, airport: airportAt(e), moved: false, multi: false };
-        // Keep the route lit while it's being pressed (pointer capture ends its :hover).
+        // Keep the route or airport lit while it's being pressed (pointer capture ends its :hover).
         legEl?.classList.add('pressing');
-        if (legEl && e.pointerType !== 'touch') {
+        const under = press.airport ?? legEl;
+        if (under && e.pointerType !== 'touch') {
           clearTimeout(hoverTimer);
-          hoverCandidate = legEl;
-          setHovered(legEl);
+          hoverCandidate = under;
+          setHovered(under);
         }
       } else if (press) {
         press.multi = true;
@@ -1096,12 +1065,11 @@ const mapData = interactive
         drag = null;
         figure.classList.remove('dragging');
         clearPressing();
-        // A tap or click that didn't move: open (or close) a route's details.
+        // A tap or click that didn't move: open (or close) the details of a route or airport.
         if (press && !press.moved && !press.multi && e.type === 'pointerup') {
           if (press.airport) {
-            // The first click keeps a hovered card open; the next one closes it.
-            if (airport?.code === press.airport && airport.pinned) closeInfo();
-            else openAirport(press.airport, true);
+            if (press.airport === airport) closeInfo();
+            else openAirport(press.airport);
           } else if (press.leg === null || press.leg === selected) closeInfo();
           else openInfo(press.leg, e.clientX, e.clientY);
         }
@@ -1387,7 +1355,7 @@ const mapData = interactive
     stroke-width: calc(1.4px * var(--mark, 1));
   }
 
-  /* Showing an airport's lounges works like choosing a route: it glows, everything else fades back. */
+  /* A hovered or chosen airport looks like a hovered or chosen route: it glows, everything else fades back. */
   .has-airport .airports :global(.airport.active :is(.ring, .dot)) {
     filter: url(#route-glow);
   }
@@ -1443,18 +1411,8 @@ const mapData = interactive
     stroke: none;
   }
 
-  .with-touch,
   .small-screen {
     display: none;
-  }
-
-  @media (hover: none) {
-    .with-mouse {
-      display: none;
-    }
-    .with-touch {
-      display: inline;
-    }
   }
 
   @media (max-width: 48rem) {
