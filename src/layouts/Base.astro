@@ -70,6 +70,8 @@ const year = new Date().getFullYear();
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {/* Proves to Google Search Console that this site is Leo's. Keep it: removing it ends the verification. */}
+    <meta name="google-site-verification" content="96nKocJYy8OmKW8qCfr3i1YHvkHz1wRr7ZFeS09xeXQ" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
