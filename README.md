@@ -49,6 +49,8 @@ category: trip
 start: 2026-08-21
 end: 2026-08-22
 routeScore: 7       # optional, out of 10: how much you'd recommend this routing back to school
+lounges:            # optional: lounges visited on the trip, shown on its globe
+  - { airport: HKG, name: Cathay Pacific The Deck, access: [CX Business] }   # same name as in src/data/lounges.yaml
 verdict: 'One-sentence summary for the In short box.'
 cover: ./images/aug-2026-cover.jpg
 coverAlt: 'Describe the photo'

@@ -67,6 +67,30 @@ export function parseAccess(text: string, airlines: Map<string, string> = new Ma
   return make('', '', s);
 }
 
+/** Two-letter airline codes and the airline names they stand for, from a list of flights. */
+export const airlineNamesFrom = (flights: { flight?: string; airline: string }[]) =>
+  new Map(flights.flatMap((f) => (f.flight ? [[f.flight.slice(0, 2), f.airline] as const] : [])));
+
+/**
+ * Lounges visited on one trip, by airport code: the trip report lists them, with how Leo got
+ * in that time. Each must be in the Logbook's list too, so names and terminals always agree.
+ */
+export function getTripLounges(
+  visits: { airport: string; name: string; access: string[] }[],
+  tripAirports: string[],
+  airlines?: Map<string, string>,
+): Record<string, AirportLounge[]> {
+  const logbook = getLounges(Object.keys(AIRPORTS));
+  const byAirport: Record<string, AirportLounge[]> = {};
+  for (const { airport, name, access } of visits) {
+    const known = logbook[airport]?.find((l) => l.name === name);
+    if (!known) throw new Error(`A trip report lists "${name}" at ${airport}, which isn't in src/data/lounges.yaml. Add it there first, or match its name.`);
+    if (!tripAirports.includes(airport)) throw new Error(`A trip report lists a lounge at ${airport}, but no flight on that trip stops there.`);
+    (byAirport[airport] ??= []).push({ name, terminal: known.terminal, access: access.map((a) => parseAccess(a, airlines)) });
+  }
+  return byAirport;
+}
+
 /** Lounges visited, by airport code. `flown` is every airport in the flight log. */
 export function getLounges(flown: string[], airlines?: Map<string, string>): Record<string, AirportLounge[]> {
   const list = parse(raw) ?? [];

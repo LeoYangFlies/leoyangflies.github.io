@@ -9,6 +9,7 @@ import RouteMap from '../../components/RouteMap.astro';
 import { readingMinutes } from '../../lib/reading';
 import { getAirport, distanceKm } from '../../data/airports';
 import { fmt, formatMinutes } from '../../lib/flights';
+import { airlineNamesFrom, getTripLounges } from '../../lib/lounges';
 import type { MapLeg } from '../../components/RouteMap.astro';
 import {
   getReviews,
@@ -67,6 +68,8 @@ const tripMapLegs: MapLeg[] = legs.map((f) => {
     link: reviewed ? { href: reviewUrl(reviewed), label: 'Read the review' } : undefined,
   };
 });
+const tripAirports = [...new Set(legs.flatMap((f) => [f.from, f.to]))];
+const tripLounges = getTripLounges(data.lounges, tripAirports, airlineNamesFrom(legs));
 const tripKm = legs.reduce((sum, f) => sum + f.km, 0);
 const tripMinutes = legs.reduce((sum, f) => sum + (f.minutes ?? 0), 0);
 const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -169,7 +172,9 @@ facts.push({ label: 'Reading time', value: `${readingMinutes(review)} min` });
           <div class="itinerary-body">
             <RouteMap
               legs={tripMapLegs}
-              airports={[...new Set(legs.flatMap((f) => [f.from, f.to]))]}
+              airports={tripAirports}
+              lounges={tripLounges}
+              loungeHint="Tap or click an airport with a ring to see the lounges I visited on this trip."
               interactive
               markScale={1.7}
               arrowMinLength={30}

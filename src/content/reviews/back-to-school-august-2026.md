@@ -6,6 +6,11 @@ category: trip
 start: 2026-08-21
 end: 2026-08-22
 routeScore: 7
+lounges:
+  - { airport: PVG, name: Cathay Pacific Lounge, access: [oneworld Sapphire] }
+  - { airport: HKG, name: The Qantas Hong Kong Lounge, access: [oneworld Sapphire] }
+  - { airport: HKG, name: Cathay Pacific The Deck, access: [CX Business] }
+  - { airport: HKG, name: Cathay Pacific The Bridge, access: [CX Business] }
 verdict: 'A fun trip back to school, with great lounges in Hong Kong and a surprise upgrade, but a tricky separate-ticket connection in Toronto.'
 cover: ./images/aug-2026-back-to-school/04-qantas-lounge-hong-kong.jpg
 coverAlt: 'The Qantas lounge in Hong Kong, under the terminal’s steel roof'

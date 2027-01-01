@@ -48,6 +48,11 @@ const reviews = defineCollection({
         end: z.coerce.date().optional(),
         // Trips back to school: how much Leo would recommend this routing, out of 10.
         routeScore: z.number().min(0).max(10).optional(),
+        // Lounges visited on the trip, for its globe. Names must match src/data/lounges.yaml
+        // (the terminal comes from there); access is how Leo got in this time.
+        lounges: z
+          .array(z.object({ airport: airportCode, name: z.string(), access: z.array(z.string()).min(1) }))
+          .default([]),
 
         // Detailed reviews: the trip report they belong to (its file name, without .md),
         // and for flights, the date flown, which links the review to that flight in the Logbook.
@@ -74,6 +79,9 @@ const reviews = defineCollection({
         }
         if (data.category === 'trip' && (!data.start || !data.end)) {
           ctx.addIssue({ code: 'custom', message: 'Trip reports need start and end dates.' });
+        }
+        if (data.category !== 'trip' && data.lounges.length) {
+          ctx.addIssue({ code: 'custom', message: 'Only trip reports list lounges.' });
         }
         if (data.category === 'trip' && data.trip) {
           ctx.addIssue({ code: 'custom', message: 'A trip report cannot itself belong to a trip.' });

@@ -61,6 +61,8 @@ interface Props {
   arrows?: boolean;
   /** Lounges visited, by airport code: shown when an airport is clicked or tapped. */
   lounges?: Record<string, AirportLounge[]>;
+  /** The line under the globe that explains the rings. */
+  loungeHint?: string;
   class?: string;
 }
 
@@ -76,6 +78,7 @@ const {
   shrinkArrows = false,
   arrows: showArrows = true,
   lounges = {},
+  loungeHint = 'Tap or click an airport with a ring to see the lounges I’ve visited there.',
   class: className,
 } = Astro.props;
 
@@ -365,8 +368,7 @@ const mapData = interactive
               <circle cx="8" cy="8" r="6.2" />
               <circle class="center" cx="8" cy="8" r="3.7" />
             </svg>
-            Tap or click an airport with a ring to see the
-            lounges I’ve visited there.
+            {loungeHint}
           </p>
         )}
         <p class="small-screen">For a better experience with the globe, use the desktop website.</p>

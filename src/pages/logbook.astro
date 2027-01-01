@@ -5,7 +5,7 @@ import { getFlights, getStats, formatMinutes, fmt, routeLegs } from '../lib/flig
 import type { MapLeg } from '../components/RouteMap.astro';
 import { getAirport } from '../data/airports';
 import { getReviews, flightLinks, reviewUrl } from '../lib/reviews';
-import { getLounges } from '../lib/lounges';
+import { airlineNamesFrom, getLounges } from '../lib/lounges';
 
 const flights = getFlights();
 const links = flightLinks(await getReviews());
@@ -83,8 +83,7 @@ const shortDate = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', 
 const laps = s.laps >= 0.1 ? s.laps.toFixed(1) : null;
 
 // Lounges visited, shown on the globe when an airport is hovered or tapped.
-const airlineNames = new Map(flights.flatMap((f) => (f.flight ? [[f.flight.slice(0, 2), f.airline] as const] : [])));
-const lounges = getLounges(s.airports, airlineNames);
+const lounges = getLounges(s.airports, airlineNamesFrom(flights));
 ---
 
 <Base title="Logbook" description={`Every flight Leo has logged: ${fmt(s.count)} flights and ${fmt(s.km)} km so far.`}>
